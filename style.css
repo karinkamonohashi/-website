@@ -596,6 +596,60 @@ section {
 }
 
 /* =========================
+   追加：スライダー上部の黒ヘッダー
+========================= */
+.top-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px; /* ヘッダーの高さ */
+  background: #000000; /* 真っ黒 */
+  z-index: 20; /* スライダーや黒フィルター(.sec1::after)より手前に出す */
+  display: flex;
+  justify-content: flex-end; /* 右寄せにする魔法 */
+  align-items: center;
+  padding: 0 5%; /* 左右に5%の余白 */
+  box-sizing: border-box;
+}
+
+/* ロゴと文字を横並びにして間隔をあける */
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 15px; 
+}
+
+/* ヘッダー内のロゴのサイズ */
+.header-logo {
+  height: 45px; 
+  width: auto;
+}
+
+/* ヘッダー内の文字デザイン */
+.header-title {
+  color: #ffffff;
+  font-family: "Montserrat", "Noto Serif JP", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* スマホ対応（画面が小さい時は少し小さくする） */
+@media (max-width: 768px) {
+  .top-header {
+    height: 60px;
+    padding: 0 5%;
+  }
+  .header-logo {
+    height: 35px;
+  }
+  .header-title {
+    font-size: 0.95rem;
+  }
+}
+
+/* =========================
    スライダー（中央画像）
 ========================= */
 .slider {
@@ -855,6 +909,50 @@ section {
   font-family:  sans-serif;
 }
 
+/* =========================
+   🎸 バンド風フォントの一括適用
+========================= */
+
+/* 1. サイト全体の基本フォント（説明文などは読みやすく） */
+body {
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+/* 2. 英語・数字（超カッコいい縦長ロックポスター風） */
+/* クソデカ文字、スクロールの文字、カードの月の数字など */
+.huge-text,
+.scrollbar-text_05,
+.card .month {
+  font-family: "Bebas Neue", sans-serif !important;
+}
+
+
+/* 3. 日本語のタイトル・見出し（エモい極太明朝体） */
+.intro h1,
+.catch h1,
+.header-title,
+.card .event-title,
+.sec3 h1 {
+  font-family: "Shippori Mincho", serif !important;
+  font-weight: 800; /* ガッツリ太くして存在感を出す */
+  letter-spacing: 3px;
+}
+
+/* 4. フォント変更に伴うカッコよさの微調整 */
+.huge-text {
+  letter-spacing: 5px; /* 英語のデカ文字は少し隙間をあけると雰囲気が出ます */
+}
+.card .month {
+  font-size: 3.5rem !important; /* 縦長フォントなので少し数字をデカくする */
+  letter-spacing: 2px;
+}
+.header-title {
+  letter-spacing: 2px;
+}
+.card .description,
+.description-text {
+  font-family: "Noto Sans JP", sans-serif !important; /* 説明文を明朝体からゴシックに変更 */
+}
 
 /* =========================
    レスポンシブ対応
