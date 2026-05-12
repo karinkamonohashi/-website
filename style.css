@@ -1,0 +1,872 @@
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* =========================
+   スクロールする枠組み
+========================= */
+.timeline-wrapper {
+  width: 100%;
+  max-width: 1000px;
+  height: 70vh; /* 画面の70%分（カード約3つ分）に制限 */
+  margin: 0 auto;
+  overflow-y: auto; /* 縦にはみ出た分をスクロール可能に */
+  overflow-x: hidden;
+  position: relative;
+  z-index: 10;
+  padding: 20px 10px;
+}
+
+/* スクロールバーをおしゃれにする（Webkit系ブラウザ用） */
+.timeline-wrapper::-webkit-scrollbar {
+  width: 6px;
+}
+.timeline-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+.timeline-wrapper::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+/* =========================
+   黒系カードのデザイン
+========================= */
+.card {
+  padding: 30px;
+  border-radius: 15px;
+  background: #1a1a1a; /* ダークグレー（ほぼ黒） */
+  color: #ffffff; /* 文字は白 */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); /* 影も少し濃く */
+}
+
+/* 黒背景に合うようにグラデーションを調整 */
+.grad-1 {
+  border-top: 8px solid #9e0d0d;
+  background: linear-gradient(135deg, #1a1a1a 60%, #4a1c1d);
+}
+.grad-2 {
+  border-top: 8px solid #a18cd1;
+  background: linear-gradient(135deg, #1a1a1a 60%, #2f2742);
+}
+.grad-3 {
+  border-top: 8px solid #4facfe;
+  background: linear-gradient(135deg, #1a1a1a 60%, #173245);
+}
+
+/* タイムラインのコンテナ自体の余白を調整 */
+.timeline-container {
+  position: relative;
+  padding: 20px 0; /* 枠の中でスクロールするので上下余白を減らす */
+}
+
+/* タイムライン */
+:root {
+  --primary: #9e0d0d;
+  --accent: #f9d423;
+  --bg-card: #ffffff;
+}
+
+.timeline-container {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 100px 20px;
+}
+
+/* 中央の縦ライン */
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    var(--primary),
+    var(--accent),
+    var(--primary)
+  );
+  z-index: 1;
+}
+
+/* 各アイテムの基本設定 */
+.timeline-item {
+  position: relative;
+  width: 50%;
+  margin-bottom: 60px;
+  z-index: 2;
+}
+
+/* 左配置 */
+.timeline-item.left {
+  left: 0;
+  padding-right: 40px;
+  text-align: right;
+}
+
+/* 右配置 */
+.timeline-item.right {
+  left: 50%;
+  padding-left: 40px;
+  text-align: left;
+}
+
+/* 中央のドット */
+.dot {
+  position: absolute;
+  top: 20px;
+  width: 20px;
+  height: 20px;
+  background: var(--primary);
+  border-radius: 50%;
+  border: 4px solid #fff;
+  transition: transform 0.5s ease;
+  transform: scale(0); /* 初期状態は非表示 */
+}
+
+.left .dot {
+  right: -12px;
+}
+.right .dot {
+  left: -12px;
+}
+
+/* イベントカード本体 */
+/* =========================
+   sec2：羊皮紙・黒白・音楽グループ風
+========================= */
+
+:root {
+  --primary: #9e0d0d; /* 赤 */
+  --accent: #f9d423; /* 黄 */
+  --bg-card: #000000; /* ダークグレー */
+}
+
+/* sec2全体の背景（羊皮紙質感を継承） */
+.sec2 {
+  position: relative;
+  z-index: 10;
+  margin-top: 100vh; /* sec1の下 */
+  background: transparent; /* 下層の羊皮紙を見せる */
+}
+
+/* =========================
+   sec2：アシンメトリー・音楽グループ風
+========================= */
+
+:root {
+  --primary: #9e0d0d;
+  --bg-card: #000000;
+}
+
+.timeline-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+/* sec2全体の枠 */
+.sec2-container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  transform: translateY(
+    -4vh
+  ); /* ★ 全体を少し上に持ち上げて、白い紙の背景内にキッチリ収める */
+  position: relative; /* 位置の基準を作る */
+  z-index: 5;
+}
+
+/* =========================
+   左側：カードスクロールエリア
+========================= */
+.timeline-area {
+  flex: 0 0 40%; /* 画面の左半分（分割位置はド真ん中） */
+  height: 79vh; /* ★ 下がはみ出ないように高さを少し縮小 */
+  display: flex;
+  justify-content: flex-start; /* 左寄せに変更 */
+}
+
+.timeline-wrapper {
+  width: 100%; /* ★ max-widthを解除。これが「カードが切れる」原因でした！ */
+  height: 100%;
+  overflow-y: scroll;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  padding: 0 20px 40px 15%; /* ★ 左に8%の余白を取り、カード全体を左に寄せる */
+}
+
+.timeline-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================
+   右側：固定テキストエリア
+========================= */
+.text-area {
+  flex: 0 0 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+  padding-left: 0%; /* 分割線から少し離して配置 */
+  position: relative;
+  z-index: 20;
+}
+
+/* =========================
+   右側の文字デザイン（クソデカ透過文字）
+========================= */
+/* クソデカ文字本体 */
+/* =========================
+   右側の文字デザイン（クソデカ透過文字）
+========================= */
+/* クソデカ文字本体 */
+.huge-text {
+  font-family: "Montserrat", sans-serif;
+  
+  /* ▼ 限界突破！文字サイズを大幅にアップ（右側の大部分を占めるように） ▼ */
+  font-size: clamp(100px, 14vw, 250px); 
+  
+  font-weight: 1000;
+  line-height: 0.85; /* 行間をさらに詰めて、一枚の壁のように見せる */
+  letter-spacing: 1.5px;
+  margin: 0;
+
+  background-color: var(--primary); /* 画像が出ない時の保険 */
+  background-image: url("images/sec2_background.webp"); 
+  background-size: cover;
+  background-position: center;
+  -webkit-background-clip: text; 
+  background-clip: text; 
+  color: transparent; 
+}
+
+/* 赤い線（長くする＆アニメーションの準備） */
+.text-line {
+  width: 200px; /* ★ 80pxから200pxへ、大幅に長くしました！ */
+  height: 6px;  /* ★ 長さに負けないように少しだけ太く */
+  background: #9e0d0d;
+  margin: 40px 0;
+  
+  /* ★ 横に「にゅっ」と伸びるための魔法：起点を「左端」にする */
+  transform-origin: left center; 
+}
+
+/* 説明文 */
+.description-text {
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.1rem;
+  line-height: 2;
+  font-weight: 500;
+  color: #000000;
+}
+
+/* =========================
+   順番に出現するアニメーション設定
+========================= */
+/* 右側の要素の初期状態（下から上へスライド） */
+.text-area .animate-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ★ 線だけ特別ルール！下からではなく、横幅ゼロからスタートさせる */
+.text-area .text-line.animate-scroll {
+  transform: scaleX(0); /* 横幅を0に潰しておく */
+  /* 「にゅっ」と滑らかに伸びる専用のスピード設定 */
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+}
+
+/* スクロールして画面に入った時 */
+.text-area .animate-scroll.show {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* ★ 線が画面に入った時：横幅を100%（元の長さ）にビヨーンと伸ばす */
+.text-area .text-line.animate-scroll.show {
+  transform: scaleX(1) !important; 
+}
+
+/* 出現タイミングをずらす（順番出し） */
+.delay-0 { transition-delay: 0s; }    /* デカ文字 */
+.delay-1 { transition-delay: 0.3s; }  /* 線（少しタメてから出すとカッコいいです） */
+.delay-2 { transition-delay: 0.6s; }  /* 説明文 */
+
+.text-area p {
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.1rem;
+  line-height: 2;
+  font-weight: 500;
+  color: #333;
+}
+
+/* =========================
+   各カードの動きとデザイン
+========================= */
+
+/* アニメーションの動き */
+.timeline-item.left.animate-scroll {
+  transform: translateX(-60px);
+}
+.timeline-item.right.animate-scroll {
+  transform: translateX(60px);
+}
+
+.timeline-item.show {
+  opacity: 1;
+  transform: translateX(0) !important;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #ffffff;
+  pointer-events: none;
+  z-index: 1;
+  transition: all 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+.card:hover::before {
+  top: 10px;
+  left: 10px;
+  border-color: var(--primary);
+}
+
+/* =========================
+   ① カードの横幅を小さくする
+========================= */
+.timeline-item {
+  width: 100%; /* ★ 70% から 60% に縮小 */
+  max-width: 70%; /* ★ 60% から 50% に縮小 */
+  margin: 0 0 6vh 0;
+  opacity: 0;
+  transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* =========================
+   ② カードの中の余白（パディング）を減らす
+========================= */
+.card {
+  padding: 25px 20px; /* ★ 35px 25px からひと回りコンパクトに */
+  background: var(--bg-card);
+  color: #ffffff;
+  position: relative;
+  border-radius: 0;
+  z-index: 2;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  transition: transform 0.4s ease;
+}
+
+/* （※ .card::before や .card:hover はそのままいじらなくてOKです） */
+
+/* =========================
+   ③ 文字のサイズを少しずつ小さくする
+========================= */
+.card * {
+  font-family: "Montserrat", sans-serif;
+  margin: 0;
+}
+.month {
+  font-size: 2.3rem; /* ★ 2.8rem から縮小 */
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.event-title {
+  font-size: 1.3rem; /* ★ 1.6rem から縮小 */
+  font-weight: 600;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 8px;
+}
+.description {
+  font-size: 0.9rem; /* ★ 1rem から縮小 */
+  line-height: 1.6;
+  opacity: 0.8;
+  font-family: "Noto Serif JP", serif;
+}
+
+/* =========================
+   カードのジグザグ具合の調整
+========================= */
+
+/* 左のカード */
+.timeline-item.left {
+  left: 0 !important; /* 古い大幅なズレを強制リセット */
+  padding: 0 !important;
+  text-align: left !important;
+  margin-left: 0; /* 左カードは基本位置 */
+}
+
+/* 右のカード（★ここをいじる！） */
+.timeline-item.right {
+  left: 0 !important; /* 古い大幅なズレを強制リセット */
+  padding: 0 !important;
+  text-align: left !important;
+
+  /* ▼ ジグザグの幅はここで調整します ▼ */
+  margin-left: 20%; /* 右カードは左から25%の位置に配置 */
+}
+
+/* =========================
+   タイムラインの縦線（赤と黒の2本）
+========================= */
+/* 縦線の共通設定 */
+.vertical-line {
+  position: absolute;
+  width: 1%; /* 線の太さ */
+  z-index: 10;
+  
+  /* 縦に「にゅっ」と伸びるアニメーション準備 */
+  transform: scaleY(0); 
+  transform-origin: top; /* 上から下へ伸びる */
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+}
+
+/* 画面に入ったら縦方向（Y軸）に100%まで伸びる */
+.sec2-container .vertical-line.show {
+  transform: scaleY(1) !important;
+}
+
+/* 赤い線（下に長く突き抜ける） */
+.red-line {
+  left: 33%; /* 画面の40%（境界線）の少し左 */
+  top: 15vh; /* 開始位置は少し下から */
+  height: 88vh; /* 下のほうまでガッツリ突き抜ける */
+  background:#9e0d0d; /* サークルの赤色 */
+}
+
+/* 黒い線（赤い線の右側・上に長く突き抜ける） */
+.black-line {
+  left: 36%; /* 赤い線の15px右側に配置 */
+  top: 5vh; /* 開始位置を上に突き抜けさせる */
+  height: 108vh; /* 下は赤い線より早く途切れる */
+  background: #000000; /* ダークな黒色 */
+}
+
+/* =========================
+   右側の赤い横線を限界まで伸ばす
+========================= */
+.text-line {
+  width: 95%; /* ★ 200pxから95%に変更！右の限界ギリギリまで伸ばす */
+  height: 6px; 
+  background: var(--primary);
+  margin: 40px 0;
+  transform-origin: left center; 
+}
+/* ※横線のアニメーション（scaleX）の設定はそのまま残しておいてください！ */
+
+/* スマホ対応（縦並び） */
+@media (max-width: 900px) {
+  .sec2-container {
+    flex-direction: column;
+    height: auto;
+    padding-top: 100px;
+    transform: none;
+  }
+  .text-area {
+    flex: none;
+    width: 100%;
+    margin: 0 0 40px 0;
+    padding: 0 5%;
+    text-align: center;
+  }
+  .text-line {
+    margin: 20px auto;
+  }
+  .timeline-area {
+    flex: none;
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .timeline-wrapper {
+    height: auto;
+    padding: 0 5%;
+    overflow: visible;
+  }
+  .timeline-item {
+    margin: 0 auto 40px auto;
+  }
+  .timeline-item.left.animate-scroll,
+  .timeline-item.right.animate-scroll {
+    transform: translateY(40px);
+  }
+}
+
+/* =========================
+   イントロ（最初に出る画面）
+========================= */
+.intro {
+  position: fixed; /* 画面固定 */
+  inset: 0; /* top,left,right,bottom全部0 */
+
+  background: #000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+
+  opacity: 1; /* 最初は表示 */
+  transition: opacity 0.8s ease; /* フェードアウト */
+}
+
+/* ロゴ */
+.intro img {
+  width: clamp(90px, 10vw, 160px);
+  /* 最小90px / 画面に応じて10vw / 最大160px */
+  height: auto;
+}
+
+/* タイトル文字 */
+.intro h1 {
+  color: #fff;
+  font-size: clamp(48px, 6vw, 110px);
+  font-family: "Montserrat", sans-serif;
+  letter-spacing: 4px;
+}
+
+/* フェードアウト状態（JSで付く） */
+.intro.hide {
+  opacity: 0;
+  pointer-events: none; /* クリックも無効化 */
+}
+
+/* =========================
+   リセット
+========================= */
+body {
+  margin: 0; /* デフォ余白消す */
+  overflow-x: hidden; /* 横スクロール防止（超重要） */
+  font-family: sans-serif;
+}
+
+/* =========================
+   セクション共通
+========================= */
+section {
+  position: relative;
+  height: 100vh; /* 画面1枚分 */
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =========================
+   sec1：トップ画面
+========================= */
+.sec1 {
+  position: fixed; /* スクロールしても固定 */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: #000;
+
+  z-index: 0; /* 背景扱い */
+}
+
+/* 黒フィルター（画像の上に重ねる） */
+.sec1::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.4); /* 半透明黒 */
+  z-index: 5;
+}
+
+/* =========================
+   スライダー（中央画像）
+========================= */
+.slider {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* 完全中央 */
+
+  width: 120%;
+  height: 120%;
+}
+
+.slider img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* 画像を潰さず表示 */
+
+  transition: opacity 2s; /* フェード切替 */
+}
+
+/* =========================
+   スクロール案内UI
+========================= */
+
+/* 全体位置 */
+.container_05 {
+  position: absolute;
+  left: clamp(20px, 5vw, 80px); /* 左寄せ */
+  top: 60%; /* やや下 */
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+/* 縦文字 */
+.scrollbar-text_05 {
+  display: inline-block;
+  position: relative;
+
+  padding: 20px 0 160px; /* 下に余白＝線のスペース */
+
+  color: #fff;
+  font-size: clamp(16px, 1.5vw, 22px);
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+
+  writing-mode: vertical-lr; /* 縦書き */
+}
+
+/* 棒の位置 */
+.scrollbar_05 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+}
+
+/* 動く線 */
+.scrollbar_05::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 2px;
+  height: 140px;
+
+  background: #fff;
+
+  animation: liner 2s cubic-bezier(1, 0, 0, 1) infinite;
+}
+
+/* 線のアニメーション */
+@keyframes liner {
+  0% {
+    transform: scale(1, 0);
+    transform-origin: 0 0;
+  }
+  30% {
+    transform: scale(1, 1);
+    transform-origin: 0 0;
+  }
+  70% {
+    transform: scale(1, 1);
+    transform-origin: 0 100%;
+  }
+  100% {
+    transform: scale(1, 0);
+    transform-origin: 0 100%;
+  }
+}
+
+/* =========================
+   イントロ中身（横並び）
+========================= */
+.intro-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  position: relative;
+  z-index: 3; /* 前面に出す */
+}
+
+.intro-inner img {
+  width: clamp(80px, 6vw, 140px);
+}
+
+.intro-inner h1 {
+  color: #fff;
+  font-size: clamp(40px, 5vw, 100px);
+  font-family: "Montserrat", sans-serif;
+  line-height: 1;
+}
+
+/* =========================
+   キャッチコピー（右上）
+========================= */
+.catch {
+  position: absolute;
+  top: clamp(110px, 20vw, 220px);
+  right: clamp(50px, 7vw, 160px);
+
+  text-align: right;
+  color: #fff;
+  z-index: 10;
+}
+
+.catch h1 {
+  font-size: clamp(24px, 5vw, 56px);
+  margin: 0;
+  letter-spacing: 2px;
+
+  text-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+.catch p {
+  margin-top: 10px;
+  font-size: clamp(12px, 2vw, 16px);
+  opacity: 0.8;
+}
+
+/* =========================
+   sec2：紙の表現
+========================= */
+
+/* 裏の紙 */
+.sec2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -20vw; /* はみ出して広げる */
+  width: 180vw;
+  height: 100vh;
+
+  background: #9e0d0d;
+  transform: rotate(-6deg);
+}
+
+/* 表の紙 */
+.sec2::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -20vw;
+  width: 180vw;
+  height: 100vh;
+
+  background: #e4e4e1;
+  transform: rotate(3deg);
+}
+
+/* =========================
+   sec3（次のセクション）
+========================= */
+.sec3 {
+  /* ▼ 元の設定（絶対崩さない！） ▼ */
+  background: #000;
+  color: #e4e4e1;
+  z-index: 5;
+  margin-top: -5vh; /* sec2に重ねる */
+  padding-top: 5vh; /* 中身ずれ防止 */
+
+  /* ▼ 新しく追加する設定（下に長くする） ▼ */
+  position: relative; /* z-indexを効かせるための準備 */
+  padding-bottom: 10vh; /* ★ここで下に長くする（もっと長くしたい場合は40vhなどに） */
+}
+/* =========================
+   白いフッター
+========================= */
+.site-footer {
+  background: #e4e4e1; /* ★ 希望通りの白背景！ */
+  color: #1a1a1a; /* 背景が白なので、文字はダークグレー（黒系）に */
+  padding: 30px 20px 25px; /* 上・左右・下の余白 */
+  text-align: center;
+  position: relative;
+  z-index: 50; /* 一番上に表示されるように */
+  border-top: 1px solid #e4e4e1; /* 上にうっすら境界線を引くと綺麗です */
+}
+
+
+/* =========================
+   SNSボタン (Uiverse.io)
+========================= */
+.button-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 25px; /* ★ コピーライトとの間に少し余白を作る */
+}
+
+.button-container .button {
+  cursor: pointer;
+  text-decoration: none;
+  color: #e4e4e1;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #000000; /* 黒系の背景色 */
+  border: 2px solid #000000;
+  transition: all 0.45s;
+  padding: 0; /* ボタン内の余白リセット */
+}
+
+.button-container .button:hover {
+  transform: rotate(360deg);
+  transform-origin: center center;
+  background-color: #e4e4e1;
+  color: #000000;
+}
+
+.button-container .button:hover .btn-svg {
+  filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(305deg)
+    brightness(103%) contrast(103%);
+}
+
+/* ▼ 中のアイコン（SVG）のサイズを少し小さくする ▼ */
+.button-container .button .btn-svg {
+  width: 22px;  /* ★ 26px から 22px（または 20px）に減らす */
+  height: 22px; /* ★ こっちも同じ数字に揃えて減らす */
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+
+
+.footer-inner .copyright {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  margin-top: 1%;
+  font-family:  sans-serif;
+}
+
+
+/* =========================
+   レスポンシブ対応
+========================= */
+@media (max-width: 1024px) {
+  /* スマホでは固定解除 */
+  .sec1 {
+    position: relative;
+  }
+
+  /* 余白リセット */
+  .sec2 {
+    margin-top: 0;
+  }
+}
